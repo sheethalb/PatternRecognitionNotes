@@ -657,6 +657,82 @@ This chapter follows the notation of Boyd \& Vandenberghe (\emph{Convex Optimiza
       \item The vectors $\vect{\lambda}$ and $\vect{\nu}$ are called {\em Lagrange multiplier vectors} \\
         or simply \textbf{\emph{dual variables}}. 
     \end{itemize}
+    
+\subsubsection{Example:}
+\definecolor{plotgrid}{HTML}{E6EDF5}
+\definecolor{plotink}{HTML}{18243B}
+\definecolor{plotmuted}{HTML}{51637E}
+\definecolor{contourblue}{HTML}{1855AE}
+\definecolor{contourlight}{HTML}{A7BDDD}
+\definecolor{tangentgreen}{HTML}{006F62}
+\definecolor{constraintpurple}{HTML}{803186}
+
+% Each contour of f(x,y) = x^2 + y^2 has radius sqrt(f).
+\newcommand{\levelcircle}[2]{%
+  \pgfmathsetmacro{\levelradius}{sqrt(#1)}%
+  \draw[#2] (0,0) circle[radius=\levelradius];%
+}
+\newcommand{\plotframe}[1]{%
+  \foreach \x in {-3,...,4} {
+    \draw[plotgrid] (\x,-3.6) -- (\x,4.1);
+    \node[tick,below] at (\x,-3.6) {\(\x\)};
+  }
+  \foreach \y in {-3,...,4} {
+    \draw[plotgrid] (-3.65,\y) -- (4.65,\y);
+    \node[tick,left] at (-3.65,\y) {\(\y\)};
+  }
+  \draw[plotgrid!65!plotmuted] (-3.65,-3.6) rectangle (4.65,4.1);
+  \node[plotmuted,below] at (0.5,-4.05) {\(x\)};
+  \node[plotmuted,left] at (-4.2,0.25) {\(y\)};
+  \node[anchor=south west,inner sep=0pt,font=\bfseries]
+    at (-3.65,4.37) {#1};
+}
+\begin{tikzpicture}[
+  x=7mm,y=7mm,font=\sffamily,text=plotink,
+  tick/.style={font=\sffamily\scriptsize,text=plotmuted,inner sep=2pt},
+  contour/.style={draw=contourlight,line width=.7pt},
+  highlight/.style={draw=contourblue,line width=1.25pt},
+  gradient/.style={draw=contourblue,line width=1.15pt,-{Stealth[length=2.6mm]}}
+]
+  \begin{scope}
+    \plotframe{1. Gradient and contour}
+    \foreach \value in {0.5,5,10} {\levelcircle{\value}{contour}}
+    \levelcircle{2}{highlight}
+
+    % At p=(1,1), the tangent has slope -1 and the normal has slope +1.
+    \draw[tangentgreen,dashed,thick] (0,2) -- (2.12,-0.12);
+    \draw[gradient] (1,1) -- (2.13,2.13);
+    \draw[plotmuted] (1.2,1.2) -- (1.4,1) -- (1.2,0.8);
+    \fill[plotink] (1,1) circle[radius=1.5pt];
+    \node[below left,inner sep=2pt] at (1,1) {\(p\)};
+    \node[contourblue,anchor=south west] at (2.08,2.13) {\(\nabla f(p)\)};
+    \node[tangentgreen,anchor=north west] at (2.1,-0.12) {Tangent};
+    \node[contourblue,fill=white,inner sep=1pt] at (-1.10,0.89) {\(f=2\)};
+  \end{scope}
+
+  \begin{scope}[xshift=6.9cm]
+    \plotframe{2. Contours and constraint}
+    \foreach \value in {2,10} {\levelcircle{\value}{contour}}
+    \levelcircle{5}{highlight}
+
+    % Visible segment of g=0, where g(x,y)=x+2y-5.
+    \draw[constraintpurple,line width=1.25pt] (-3.2,4.1) -- (4.65,0.175);
+    \fill[constraintpurple] (-1,3) circle[radius=1.5pt]
+                            (3,1) circle[radius=1.5pt];
+    \node[constraintpurple,rotate=-26.565,above right,inner sep=2pt]
+      at (3.13,0.935) {\(x+2y=5\)};
+
+    % Both gradients point in the direction (1,2) here.
+    \draw[gradient] (1,2) -- (1.65,3.3);
+    \fill[plotink] (1,2) circle[radius=1.75pt];
+    \node[anchor=north west,inner sep=2pt] at (1,1.87) {\((1,2)\)};
+    \node[contourblue,anchor=west] at (1.72,3.30)
+      {\(\nabla f\) and \(\nabla g\)};
+    \node[plotmuted,fill=white,inner sep=1pt] at (-1.40,0) {\(f=2\)};
+    \node[contourblue,fill=white,inner sep=1pt] at (-1.95,-1.10) {\(f=5\)};
+    \node[plotmuted,fill=white,inner sep=1pt] at (-2.44,-2.01) {\(f=10\)};
+  \end{scope}
+\end{tikzpicture}
   
 \subsubsection{Lagrange Dual Function}
 
@@ -670,6 +746,7 @@ This chapter follows the notation of Boyd \& Vandenberghe (\emph{Convex Optimiza
     \end{eqnarray*}
   \textbf{Note:} 
   \begin{itemize}
+    \item The infimum of $f(x)$ for $x \in X$ means the greatest lower bound of the values $f(x)$ for $x \in X$
     \item The Lagrange dual function is the \textbf{pointwise infimum of a family of affine functions} of the dual variables $(\vect\lambda,\vect\nu)$ (one for each $\vect x$). 
     \item The \textbf{Lagrange dual function is concave} (even if the original problem is not convex).
   \end{itemize}
@@ -763,6 +840,8 @@ Let  ${p}^*$ be the optimal value of the primal problem and ${d}^*$ the optimal 
       \item If $p^*=d^*$, the duality gap is zero. In this case we talk about \textbf{\emph{strong duality}}.
       \item \textbf{\emph{Weak duality}} $d^*\leq p^*$ always holds. If $p^*> d^*$, the duality gap is positive (strong duality fails).
      \end{itemize}
+
+ \textbf{Notes:} The primal problem chooses a point. The dual problem chooses a multiplier. 
  
 \subsection{Slater's condition}
 
@@ -833,15 +912,253 @@ Let  ${p}^*$ be the optimal value of the primal problem and ${d}^*$ the optimal 
   
     \textbf{Complementary slackness:}\\ { $\lambda_i^* \cdot f_i(\vect{x}^*) = 0$}\\
     Important to understand this concept of complementary slackness. 
-     
-   \subsection{Conclusions \scriptsize ~(Boyd 2004, Sec. 5.5.3)}
+
+     \subsubsection{Example:}
+     \begin{figure}[htbp]
+  \centering
+  \resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[
+    x=8mm,y=8mm,font=\small,
+    boundary/.style={draw=violet!85!black,line width=1.1pt},
+    contour/.style={draw=blue!45!gray,dashed,line width=.65pt},
+    downhill/.style={draw=red!75!black,line width=1.1pt,
+                     -{Stealth[length=2.3mm]}},
+    tick/.style={font=\scriptsize,text=black!60,inner sep=2pt}
+  ]
+    % Draw the same boundary in two panels and shade opposite half-planes.
+    \foreach \panel/\shift/\relation in {1/0cm/\leq,2/6.5cm/\geq} {
+      \begin{scope}[xshift=\shift]
+        \begin{scope}
+          \clip (-2.2,-1.5) rectangle (4.3,3.8);
+          \ifnum\panel=1
+            \fill[green!12!white]
+              (-2.2,3.6) -- (4.3,.35) -- (4.3,-1.5) -- (-2.2,-1.5) -- cycle;
+          \else
+            \fill[green!12!white]
+              (-2.2,3.6) -- (4.3,.35) -- (4.3,3.8) -- (-2.2,3.8) -- cycle;
+          \fi
+          \draw[step=1,very thin,black!13] (-2.2,-1.5) grid (4.3,3.8);
+          \draw[black!35] (-2.2,0) -- (4.3,0) (0,-1.5) -- (0,3.8);
+
+          % Objective contours f=1 and f=5.
+          \pgfmathsetmacro{\contactradius}{sqrt(5)}
+          \draw[contour] (0,0) circle[radius=1];
+          \ifnum\panel=1
+            \draw[contour] (0,0) circle[radius=\contactradius];
+          \else
+            \draw[blue!65!black,line width=1pt]
+              (0,0) circle[radius=\contactradius];
+          \fi
+          \draw[boundary] (-2.2,3.6) -- (4.3,.35);
+          \node[text=violet!85!black,rotate=-26.565,above left,inner sep=1pt]
+            at (4,.5) {$x+2y=5$};
+        \end{scope}
+        \draw[black!25] (-2.2,-1.5) rectangle (4.3,3.8);
+        \foreach \xtick in {-2,...,4}
+          \node[tick,below] at (\xtick,-1.5) {$\xtick$};
+        \foreach \ytick in {-1,...,3}
+          \node[tick,left] at (-2.2,\ytick) {$\ytick$};
+        \node[below] at (1.05,-1.88) {$x$};
+        \node[left] at (-2.55,1.15) {$y$};
+        \node[above,font=\large] at (1.05,3.96) {$x+2y\relation 5$};
+
+        \ifnum\panel=1
+          \node[anchor=west,text=green!40!black] at (-2,-1.13) {Allowed points};
+          \node[anchor=east,text=black!60] at (4.08,3.45) {Forbidden side};
+          \fill[green!40!black] (0,0) circle[radius=2pt];
+          \node[below right,fill=green!12!white,inner sep=2pt] at (.09,-.08)
+            {$(0,0)$ minimum};
+        \else
+          \node[anchor=west,text=black!60] at (-2,-1.13) {Forbidden side};
+          \node[anchor=east,text=green!40!black] at (4.08,3.45) {Allowed points};
+          \draw[red!75!black,thick] (-.08,-.08) -- (.08,.08)
+                                   (-.08,.08) -- (.08,-.08);
+          \node[below right,text=red!75!black,fill=white,inner sep=2pt]
+            at (.08,-.08) {$(0,0)$ forbidden};
+
+          % At (1,2), the arrow toward the origin represents -grad f.
+          \draw[downhill] (1,2) -- (.34,.68);
+          \node[right,text=red!75!black,fill=white,inner sep=2pt]
+            at (.45,.83) {Downhill};
+          \filldraw[fill=green!40!black,draw=white] (1,2) circle[radius=2.4pt];
+          \node[above right,inner sep=2pt] at (1.04,2.04) {$(1,2)$ minimum};
+        \fi
+      \end{scope}
+    }
+  \end{tikzpicture}%
+  }
+  \caption{Minimizing \(f(x,y)=x^2+y^2\) on opposite sides of the same
+    boundary. The shaded region and the boundary are feasible in each
+    panel. On the left, the origin is feasible. On the right, the smallest
+    objective contour that reaches the feasible region touches the
+    boundary at \((1,2)\). The red arrow shows the direction of steepest
+    decrease of \(f\) at that point.}
+  \label{fig:kkt-allowed-regions}
+\end{figure}
+
+\paragraph{Which points are allowed?}
+The equation \(x+2y=5\) defines the purple boundary in
+Figure~\ref{fig:kkt-allowed-regions}. The inequality determines which side
+is feasible. For example, fix \(x=1\). On the left, the inequality becomes
+\(y\leq 2\), so \((1,1)\) is allowed. On the right, it becomes
+\(y\geq 2\), so \((1,3)\) is allowed. The boundary point \((1,2)\) is
+feasible in both cases.
+
+\paragraph{Where is the minimum?}
+Since \(f(x,y)=x^2+y^2\) is the squared distance to the origin, imagine
+growing a circle centered at \((0,0)\) until it first reaches a feasible
+point. On the left, the origin is already feasible. The inequality is
+\emph{inactive} because \(0+2\cdot 0<5\). On the right, the first contact is
+at \((1,2)\), where the inequality holds with equality and is therefore
+\emph{active}. The red arrow points toward the origin and immediately
+leaves the feasible region. Moving along the boundary in either
+direction increases the distance to the origin.
+
+\paragraph{How KKT expresses this geometry.}
+Write the inequality as \(g(x,y)\leq 0\). At a KKT point
+\(z^\star=(x^\star,y^\star)\), the multiplier \(\mu\) satisfies
+\[
+  \underbrace{g(z^\star)\leq 0}_{\text{primal feasibility}},
+  \qquad
+  \underbrace{\mu\geq 0}_{\text{dual feasibility}},
+  \qquad
+  \underbrace{\mu\,g(z^\star)=0}_{\text{complementary slackness}},
+\]
+together with stationarity, \(-\nabla f(z^\star)=\mu\nabla g(z^\star)\).
+On the left, \(g=x+2y-5\) and \(g(0,0)=-5\), so complementary slackness
+forces \(\mu=0\). On the right, \(g=5-x-2y\), and at \((1,2)\) the
+downhill direction is \(-\nabla f=(-2,-4)=2(-1,-2)=2\nabla g\).
+Thus \(\mu=2\). The nonnegative multiplier scales the outward normal to
+the feasible region.
+  
+
+\subsubsection{Further explanation through example}
+Consider the problem of finding the point closest to the origin on the
+allowed side of the line \(x+2y=5\). The KKT conditions help us find a
+candidate. The dual problem gives a lower bound that can certify the
+candidate's optimality. Both use the same Lagrangian.
+
+\begin{center}
+\resizebox{.9\linewidth}{!}{%
+\begin{tikzpicture}[
+  node distance=8mm,
+  font=\small,
+  box/.style={
+    draw=black!45, rounded corners=3pt, line width=.65pt,
+    align=center, minimum height=8mm, inner xsep=7pt, inner ysep=5pt
+  },
+  common/.style={box, fill=black!4, minimum width=32mm},
+  kktpath/.style={box, draw=blue!60!black, fill=blue!6, minimum width=41mm},
+  dualpath/.style={box, draw=green!45!black, fill=green!9, minimum width=41mm},
+  arrow/.style={draw=black!65, line width=.7pt, -{Stealth[length=2.3mm]}}
+]
+  \node[common] (primal) {Primal problem};
+  \node[common, below=of primal] (lagrangian) {Lagrangian};
+
+  \node[kktpath, below left=8mm and 7mm of lagrangian.south]
+    (kkt) {KKT conditions};
+  \node[dualpath, below right=8mm and 7mm of lagrangian.south]
+    (dual) {Dual problem};
+
+  \node[kktpath, below=of kkt] (candidate) {Find a candidate};
+  \node[dualpath, below=of dual] (bound) {Find a lower bound};
+  \node[common, anchor=north]
+    (optimum) at ($(lagrangian.center |- candidate.south)+(0,-9mm)$) {Certify the optimum when\\the objective value equals the bound};
+
+  \draw[arrow] (primal) -- (lagrangian);
+  \draw[arrow] (lagrangian.south) -- (kkt.north);
+  \draw[arrow] (lagrangian.south) -- (dual.north);
+  \draw[arrow] (kkt) -- (candidate);
+  \draw[arrow] (dual) -- (bound);
+  \draw[arrow] (candidate.south) -- (optimum.155);
+  \draw[arrow] (bound.south) -- (optimum.25);
+\end{tikzpicture}%
+}
+\end{center}
+
+\paragraph{The primal problem.}
+We want to solve
+\[
+  \min_{x,y}\; f(x,y)=x^2+y^2
+  \qquad \text{subject to} \qquad x+2y\geq 5.
+\]
+Without the constraint, \((0,0)\) minimizes \(f\) and satisfies
+\(\nabla f(0,0)=0\). A point where the gradient vanishes is called
+\emph{stationary}. In general, a stationary point can be a minimum,
+a maximum, or a saddle point.
+
+The origin is infeasible here. The constrained minimum is at \((1,2)\),
+where \(\nabla f=(2,4)\). The direction of steepest decrease points into
+the forbidden half-plane. Along the boundary, the first-order change in
+\(f\) is zero.
+
+\paragraph{The Lagrangian and the KKT conditions.}
+Write the inequality as \(g(x,y)=5-x-2y\leq 0\). The Lagrangian is
+\[
+  L(x,y,\mu)=f(x,y)+\mu g(x,y)
+            =x^2+y^2+\mu(5-x-2y).
+\]
+The KKT conditions for this problem are
+\begin{align*}
+  g(x,y)\leq 0
+    &\qquad \text{(primal feasibility)},\\
+  \mu\geq 0
+    &\qquad \text{(dual feasibility)},\\
+  \mu g(x,y)=0
+    &\qquad \text{(complementary slackness)},\\
+  \nabla_{x,y}L(x,y,\mu)=0
+    &\qquad \text{(stationarity)}.
+\end{align*}
+The slack is \(s=-g(x,y)\geq 0\), so complementary slackness is
+equivalently \(\mu s=0\). Stationarity gives
+\(-\nabla f=\mu\nabla g\), which expresses the downhill direction as a
+nonnegative multiple of the outward normal to the feasible region.
+
+If the constraint were inactive, complementary slackness would give
+\(\mu=0\). Stationarity would then give \((0,0)\), which violates the
+constraint. Thus the wall is active. Solving
+\[
+  2x=\mu,\qquad 2y=2\mu,\qquad x+2y=5
+\]
+gives the candidate \((x,y)=(1,2)\) and the multiplier \(\mu=2\).
+
+\paragraph{The dual problem certifies the minimum.}
+For a fixed multiplier, the Lagrange dual function is
+\[
+  q(\mu)=\inf_{(x,y)\in\mathbb R^2} L(x,y,\mu).
+\]
+For \(\mu\geq 0\), every feasible point satisfies
+\(f(x,y)\geq L(x,y,\mu)\geq q(\mu)\).
+The dual problem chooses the best such lower bound, \(\sup_{\mu\geq 0}q(\mu)\).
+
+Take the multiplier \(\mu=2\) found above. Completing the square gives
+\[
+  L(x,y,2)=5+(x-1)^2+(y-2)^2.
+\]
+Thus \(q(2)=5\), and every feasible point has objective value at least
+\(5\). The feasible candidate \((1,2)\) attains \(5\), so it is a global
+minimizer. The primal and dual optimal values agree, and the optimal
+duality gap is zero.
+
+\paragraph{Where Slater's condition fits.}
+This is a convex problem, and \((1,3)\) satisfies the inequality strictly
+because \(g(1,3)=-2\). Slater's condition therefore guarantees strong
+duality before we solve the problem. The strictly feasible point
+\((1,3)\) verifies the condition. The boundary point \((1,2)\) minimizes
+the objective.
+
+\textbf{Notes:} 
+KKT found the point and the multiplier. The dual used that same multiplier to prove that no feasible point could do better.
+
+
+ \subsection{Conclusions \scriptsize ~(Boyd 2004, Sec. 5.5.3)}
 
   \begin{itemize}
     \item For \textbf{\emph{any} optimization problem} with differentiable objective and constraint functions for which strong duality obtains, any pair of primal and dual optimal points must satisfy the KKT conditions.  
     \item For \textbf{any \emph{convex} optimization problem} with differentiable objective and constraint functions, any points that satisfy the KKT conditions are primal and dual optimal, and have zero duality gap.  
     \item If a \textbf{\emph{convex} optimization problem} with differentiable objective and constraint functions satisfies Slater's condition, then the KKT conditions provide necessary and sufficient conditions for optimality.
   \end{itemize}
-
+  
 \subsection{Lessons Learned}
  
   \begin{itemize}
